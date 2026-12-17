@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudEagle AI-Generated Integration Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-title">CloudEagle Integration Studio</div>
+        <div class="brand-sub">AI-Generated SaaS &amp; AI Connector Builder</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn-outline" href="/figma/cloudeagle_studio_frames.svg" target="_blank" rel="noopener">
+        View Figma 5-Frame Canvas
+      </a>
+      <span id="env-badge" class="env-pill env-intake">Step 1/5 · Intake</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="stepper" aria-label="Integration lifecycle steps">
+      <div class="stepper-heading">Connector Lifecycle</div>
+      <button class="step-btn active" data-step="1">
+        <span class="step-num">1</span>
+        <span>API Doc Intake</span>
+      </button>
+      <button class="step-btn" data-step="2">
+        <span class="step-num">2</span>
+        <span>Auth &amp; AI Model</span>
+      </button>
+      <button class="step-btn" data-step="3">
+        <span class="step-num">3</span>
+        <span>6-Module Codegen</span>
+      </button>
+      <button class="step-btn" data-step="4">
+        <span class="step-num">4</span>
+        <span>Safeguards &amp; Sandbox</span>
+      </button>
+      <button class="step-btn" data-step="5">
+        <span class="step-num">5</span>
+        <span>Promote to Production</span>
+      </button>
+
+      <div class="phase-card" id="active-project-card">
+        <div class="phase-card-title">Active Connector</div>
+        <div class="phase-card-body" id="active-project-summary">None selected yet. Complete Step 1 to start.</div>
+      </div>
+
+      <div class="phase-card" id="phase-status-card">
+        <div class="phase-card-title">Studio Readiness</div>
+        <div class="phase-card-body" id="phase-status-text">Loading /api/health...</div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <!-- STEP 1: API DOC INTAKE -->
+      <div class="step-panel active" id="step-1">
+        <div class="panel-header">
+          <h1>Connect Any SaaS Application via API Docs</h1>
+          <p>Point CloudEagle AI to public API documentation. SSRF and prompt-injection guards run automatically on intake.</p>
+        </div>
+
+        <form id="intake-form" class="card form-card">
+          <div class="form-grid">
+            <label class="field">
+              <span>Application Name</span>
+              <input id="app-name" type="text" value="Calendly" required />
+            </label>
+            <label class="field">
+              <span>Access Policy</span>
+              <select id="auth-pref">
+                <option value="oauth2_read_only" selected>OAuth 2.0 — Read-Only Least Privilege (Recommended)</option>
+                <option value="api_key_read_only">API Key — Read-Only Vault Binding</option>
+                <option value="bearer_read_only">Bearer Token — Read-Only Scoped</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>API Documentation URL</span>
+            <input
+              id="doc-url"
+              type="url"
+              class="mono"
+              value="https://developer.calendly.com/api-docs/4b402d5ab3edd-calendly-developer"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Optional Spec Notes / Endpoint Hints</span>
+            <textarea id="raw-spec-notes" rows="2" placeholder="Optional OpenAPI excerpt or endpoint hints..."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Analyze Docs &amp; Continue →</button>
+            <span id="intake-feedback" class="feedback-text"></span>
+          </div>
+        </form>
+
+        <div class="card" id="manifest-preview-card" hidden>
+          <div class="card-title">Sanitized API Manifest</div>
+          <div id="manifest-details" class="manifest-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Session Projects</div>
+          <div id="projects-list" class="projects-list">No projects registered yet.</div>
+        </div>
+      </div>
+
+      <!-- STEP 2: AUTH & MODEL SELECTION -->
+      <div class="step-panel" id="step-2">
+        <div class="panel-header">
+          <h1>Vaulted Credentials, Scope Guardrails &amp; AI Model</h1>
+          <p>Credentials stay in KMS Vault with strict read-only scopes. Select a Gemini 4 model to synthesize the 6 modules.</p>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">Credential Vault Binding (Sandbox)</div>
+            <div class="kv-row"><span>Auth Strategy</span><strong id="auth-scheme-val">oauth2_bearer</strong></div>
+            <div class="kv-row"><span>Secret Alias</span><code id="vault-alias-val" class="mono">vault://sandbox/calendly/token</code></div>
+            <div class="kv-row"><span>Allowed Hosts</span><code id="allowed-hosts-val" class="mono">api.calendly.com</code></div>
+            <div class="callout-warn">
+              <strong>Zero-Hardcode Policy:</strong> Secrets are injected at runtime and automatically redacted from telemetry logs.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Least-Privilege Scope Matrix</div>
+            <div id="scopes-container">
+              <div class="scope-pill pass">[ALLOWED] users:read</div>
+              <div class="scope-pill pass">[ALLOWED] organization_memberships:read</div>
+              <div class="scope-pill pass">[ALLOWED] scheduled_events:read</div>
+            </div>
+            <div class="scope-pill block">[BLOCKED] users:write / delete / billing mutations</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Select AI Synthesis Model</div>
+          <div class="form-grid">
+            <label class="field">
+              <span>Gemini Model</span>
+              <select id="model-select">
+                <option value="gemini-4-argon" selected>gemini-4-argon (Default · Efficient Frontier Coding)</option>
+                <option value="gemini-4-carbon">gemini-4-carbon (Complex Auth &amp; Security Audit)</option>
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen (Fast Balanced Synthesis)</option>
+              </select>
+            </label>
+            <div class="field">
+              <span>Synthesis Action</span>
+              <button id="generate-code-btn" type="button" class="btn-primary">Generate 6-Module Integration →</button>
+            </div>
+          </div>
+          <div id="generate-feedback" class="feedback-text"></div>
+        </div>
+      </div>
+
+      <!-- STEP 3: 6-MODULE AI CODE INSPECTOR -->
+      <div class="step-panel" id="step-3">
+        <div class="panel-header">
+          <h1>Synthesized 6-Module Integration Package</h1>
+          <p>Auditable Python modules covering API client, auth, users &amp; usage, error handling, pagination, and redacted logging.</p>
+        </div>
+        <div class="module-tabs" id="module-tabs">
+          <button class="mod-tab active" data-mod="api_client">1. API Client</button>
+          <button class="mod-tab" data-mod="auth_setup">2. Auth Setup</button>
+          <button class="mod-tab" data-mod="users_usage">3. Users &amp; Usage</button>
+          <button class="mod-tab" data-mod="error_handling">4. Error Handling</button>
+          <button class="mod-tab" data-mod="pagination">5. Pagination</button>
+          <button class="mod-tab" data-mod="logging">6. Logging</button>
+        </div>
+        <div class="code-card">
+          <div class="code-card-head">
+            <span id="code-filename" class="mono">api_client.py</span>
+            <span id="code-model-badge" class="badge-phase">Not yet generated</span>
+          </div>
+          <div id="code-summary" class="code-summary">Generate code in Step 2 to inspect all 6 modules.</div>
+          <pre id="code-preview" class="code-block"></pre>
+        </div>
+        <div class="panel-footer">
+          <button id="run-sandbox-btn" type="button" class="btn-primary">Run AST Safeguards &amp; Sandbox Dry-Run →</button>
+          <span id="sandbox-trigger-feedback" class="feedback-text"></span>
+        </div>
+      </div>
+
+      <!-- STEP 4: SAFEGUARDS & SANDBOX -->
+      <div class="step-panel" id="step-4">
+        <div class="panel-header">
+          <h1>AST Security Gate &amp; Isolated Sandbox Dry-Run</h1>
+          <p>Static AST scanning and isolated sandbox execution must both pass before Production Promotion unlocks.</p>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title" id="ast-summary-title">AST Static Security Gate</div>
+            <ul id="ast-checks-list" class="check-list">
+              <li>Run Sandbox Dry-Run from Step 3 to execute static AST policy checks.</li>
+            </ul>
+          </div>
+          <div class="card dark-terminal">
+            <div class="card-title light">Sandbox Execution Telemetry (Redacted)</div>
+            <pre id="sandbox-logs-pre" class="terminal-text">Waiting for sandbox execution...</pre>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Normalized Users &amp; Seat Usage Preview</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Tier</th>
+                  <th>Monthly Events</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sandbox-users-tbody">
+                <tr><td colspan="6">No sandbox data yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button class="btn-primary next-step-btn" data-next="5">Proceed to Production Promotion →</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: PRODUCTION PROMOTION -->
+      <div class="step-panel" id="step-5">
+        <div class="panel-header">
+          <h1>Production Promotion &amp; Governance Controls</h1>
+          <p>Human-in-the-loop sign-off enforces Sandbox-first safety before activating scheduled production syncs.</p>
+        </div>
+        <div class="kpi-grid">
+          <div class="card kpi">
+            <span>Synced Users (Verified)</span>
+            <strong id="prod-users-kpi">—</strong>
+          </div>
+          <div class="card kpi">
+            <span>Idle Seats Flagged</span>
+            <strong id="prod-idle-kpi" class="amber-text">—</strong>
+          </div>
+          <div class="card kpi">
+            <span>Lifecycle Stage</span>
+            <strong id="prod-stage-kpi">Pending</strong>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Approve &amp; Promote to Production</div>
+          <form id="promote-form" class="form-actions">
+            <input id="approver-input" type="text" value="it-security@cloudeagle.ai" required />
+            <button type="submit" class="btn-primary">Approve &amp; Activate Production Sync</button>
+            <span id="promote-feedback" class="feedback-text"></span>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

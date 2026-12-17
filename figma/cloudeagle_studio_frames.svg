@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3800" height="1560" viewBox="0 0 3800 1560" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#111C33"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020617" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="3800" height="1560" fill="url(#bgGrad)"/>
+
+  <!-- Canvas Header -->
+  <text x="60" y="64" fill="#F8FAFC" font-size="28" font-weight="700">CloudEagle.ai — AI-Generated Integration Builder (Figma 5-Screen Vector Canvas)</text>
+  <text x="60" y="96" fill="#94A3B8" font-size="16">Import directly into Figma: 5 structured desktop frames (1180x680) covering Intake, Auth &amp; Scopes, 6-Module Codegen, Safeguards &amp; Sandbox, and Prod Promotion.</text>
+
+  <!-- ==================== FRAME 1: API DOC INTAKE ==================== -->
+  <g id="Frame_1_API_Doc_Intake" transform="translate(60, 130)">
+    <text x="0" y="-14" fill="#38BDF8" font-size="15" font-weight="600">01 / API DOC INTAKE &amp; DISCOVERY</text>
+    <rect width="1180" height="660" rx="16" fill="#F8FAFC" filter="url(#cardShadow)"/>
+    <!-- Top Nav -->
+    <rect width="1180" height="58" rx="16" fill="#0F172A"/>
+    <rect y="42" width="1180" height="16" fill="#0F172A"/>
+    <circle cx="34" cy="29" r="10" fill="#4F46E5"/>
+    <text x="54" y="34" fill="#FFFFFF" font-size="15" font-weight="700">CloudEagle Integration Studio</text>
+    <rect x="930" y="16" width="220" height="26" rx="13" fill="#1E293B"/>
+    <text x="948" y="33" fill="#38BDF8" font-size="12" font-weight="600">Step 1 of 5: API Intake</text>
+
+    <!-- Left Stepper -->
+    <rect x="0" y="58" width="240" height="602" fill="#F1F5F9"/>
+    <rect x="18" y="88" width="204" height="44" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+    <text x="34" y="115" fill="#3730A3" font-size="13" font-weight="700">1. API Doc Intake</text>
+    <text x="34" y="166" fill="#64748B" font-size="13">2. Auth &amp; Least-Privilege</text>
+    <text x="34" y="210" fill="#64748B" font-size="13">3. 6-Module AI Codegen</text>
+    <text x="34" y="254" fill="#64748B" font-size="13">4. Safeguards &amp; Sandbox</text>
+    <text x="34" y="298" fill="#64748B" font-size="13">5. Promote to Production</text>
+
+    <!-- Main Content -->
+    <text x="280" y="106" fill="#0F172A" font-size="22" font-weight="700">Connect Any SaaS Application via API Docs</text>
+    <text x="280" y="132" fill="#475569" font-size="14">Point CloudEagle AI to public API documentation to synthesize a 6-module, sandbox-verified connector.</text>
+
+    <!-- Input Card -->
+    <rect x="280" y="158" width="856" height="240" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="306" y="192" fill="#334155" font-size="13" font-weight="600">Application Name</text>
+    <rect x="306" y="202" width="380" height="40" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="322" y="227" fill="#0F172A" font-size="14">Calendly</text>
+
+    <text x="710" y="192" fill="#334155" font-size="13" font-weight="600">Access Mode</text>
+    <rect x="710" y="202" width="398" height="40" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="726" y="227" fill="#065F46" font-size="13" font-weight="600">Read-Only Least Privilege (Recommended)</text>
+
+    <text x="306" y="274" fill="#334155" font-size="13" font-weight="600">API Documentation URL</text>
+    <rect x="306" y="284" width="802" height="42" rx="8" fill="#F8FAFC" stroke="#4F46E5" stroke-width="1.5"/>
+    <text x="322" y="310" fill="#1E293B" font-size="13" font-family="Consolas, monospace">https://developer.calendly.com/api-docs/4b402d5ab3edd-calendly-developer</text>
+
+    <rect x="306" y="344" width="230" height="38" rx="8" fill="url(#accentGrad)"/>
+    <text x="336" y="368" fill="#FFFFFF" font-size="13" font-weight="700">Analyze Docs &amp; Continue -&gt;</text>
+
+    <!-- Discovery Preview -->
+    <rect x="280" y="420" width="856" height="204" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="306" y="452" fill="#0F172A" font-size="15" font-weight="700">Auto-Discovered API Manifest Preview</text>
+    <rect x="306" y="472" width="250" height="122" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="322" y="498" fill="#475569" font-size="12" font-weight="600">BASE URL &amp; AUTH</text>
+    <text x="322" y="522" fill="#0F172A" font-size="12" font-family="Consolas, monospace">api.calendly.com/v2</text>
+    <text x="322" y="544" fill="#4F46E5" font-size="12">OAuth 2.0 Bearer</text>
+    <text x="322" y="566" fill="#059669" font-size="12">SSRF Check: Passed</text>
+
+    <rect x="578" y="472" width="265" height="122" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="594" y="498" fill="#475569" font-size="12" font-weight="600">USER &amp; USAGE ENDPOINTS</text>
+    <text x="594" y="522" fill="#0F172A" font-size="12" font-family="Consolas, monospace">GET /users/me</text>
+    <text x="594" y="544" fill="#0F172A" font-size="12" font-family="Consolas, monospace">GET /organization_memberships</text>
+    <text x="594" y="566" fill="#0F172A" font-size="12" font-family="Consolas, monospace">GET /scheduled_events</text>
+
+    <rect x="865" y="472" width="245" height="122" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="881" y="498" fill="#475569" font-size="12" font-weight="600">PAGINATION &amp; LIMITS</text>
+    <text x="881" y="522" fill="#0F172A" font-size="12">Cursor: page_token</text>
+    <text x="881" y="544" fill="#0F172A" font-size="12">Rate Limit: 429 Retry-After</text>
+    <text x="881" y="566" fill="#0F172A" font-size="12">Prompt Injection: Sanitized</text>
+  </g>
+
+  <!-- ==================== FRAME 2: AUTH & SCOPES WIZARD ==================== -->
+  <g id="Frame_2_Auth_Scopes" transform="translate(1310, 130)">
+    <text x="0" y="-14" fill="#38BDF8" font-size="15" font-weight="600">02 / AUTH &amp; LEAST-PRIVILEGE SCOPES</text>
+    <rect width="1180" height="660" rx="16" fill="#F8FAFC" filter="url(#cardShadow)"/>
+    <rect width="1180" height="58" rx="16" fill="#0F172A"/>
+    <rect y="42" width="1180" height="16" fill="#0F172A"/>
+    <circle cx="34" cy="29" r="10" fill="#4F46E5"/>
+    <text x="54" y="34" fill="#FFFFFF" font-size="15" font-weight="700">CloudEagle Integration Studio</text>
+    <rect x="930" y="16" width="220" height="26" rx="13" fill="#1E293B"/>
+    <text x="948" y="33" fill="#38BDF8" font-size="12" font-weight="600">Step 2 of 5: Auth Vault</text>
+
+    <rect x="0" y="58" width="240" height="602" fill="#F1F5F9"/>
+    <text x="34" y="115" fill="#059669" font-size="13" font-weight="600">1. API Doc Intake (Done)</text>
+    <rect x="18" y="138" width="204" height="44" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+    <text x="34" y="165" fill="#3730A3" font-size="13" font-weight="700">2. Auth &amp; Least-Privilege</text>
+    <text x="34" y="210" fill="#64748B" font-size="13">3. 6-Module AI Codegen</text>
+    <text x="34" y="254" fill="#64748B" font-size="13">4. Safeguards &amp; Sandbox</text>
+    <text x="34" y="298" fill="#64748B" font-size="13">5. Promote to Production</text>
+
+    <text x="280" y="106" fill="#0F172A" font-size="22" font-weight="700">Configure Vaulted Credentials &amp; Scope Guardrails</text>
+    <text x="280" y="132" fill="#475569" font-size="14">Secrets stay in CloudEagle KMS Vault — generated code only references env/vault bindings.</text>
+
+    <rect x="280" y="162" width="415" height="310" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="306" y="196" fill="#0F172A" font-size="15" font-weight="700">Credential Binding (Sandbox)</text>
+    <text x="306" y="226" fill="#475569" font-size="12" font-weight="600">AUTH STRATEGY</text>
+    <rect x="306" y="236" width="360" height="38" rx="8" fill="#EEF2FF" stroke="#6366F1"/>
+    <text x="322" y="260" fill="#312E81" font-size="13" font-weight="600">OAuth 2.0 Bearer (Secret Ref)</text>
+    <text x="306" y="302" fill="#475569" font-size="12" font-weight="600">SECRET VAULT ALIAS</text>
+    <rect x="306" y="312" width="360" height="38" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="322" y="336" fill="#0F172A" font-size="13" font-family="Consolas, monospace">vault://sandbox/calendly/token</text>
+    <rect x="306" y="374" width="360" height="68" rx="8" fill="#FEF3C7" stroke="#F59E0B"/>
+    <text x="322" y="400" fill="#92400E" font-size="12" font-weight="700">Zero-Hardcode Policy Enforced</text>
+    <text x="322" y="422" fill="#78350F" font-size="12">Tokens are injected at runtime &amp; masked in logs.</text>
+
+    <rect x="720" y="162" width="415" height="310" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="746" y="196" fill="#0F172A" font-size="15" font-weight="700">Allowed Scopes (Read-Only Lock)</text>
+    <rect x="746" y="220" width="362" height="44" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="762" y="247" fill="#065F46" font-size="13" font-weight="600">[ALLOWED] users:read — User directory</text>
+    <rect x="746" y="276" width="362" height="44" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="762" y="303" fill="#065F46" font-size="13" font-weight="600">[ALLOWED] events:read — Usage telemetry</text>
+    <rect x="746" y="332" width="362" height="44" rx="8" fill="#FEF2F2" stroke="#EF4444"/>
+    <text x="762" y="359" fill="#991B1B" font-size="13" font-weight="600">[BLOCKED] users:write / delete / billing</text>
+    <text x="746" y="410" fill="#475569" font-size="12">HTTP Methods permitted: GET, HEAD only.</text>
+
+    <rect x="280" y="502" width="260" height="42" rx="8" fill="url(#accentGrad)"/>
+    <text x="312" y="528" fill="#FFFFFF" font-size="13" font-weight="700">Generate 6-Module Code -&gt;</text>
+  </g>
+
+  <!-- ==================== FRAME 3: 6-MODULE CODE INSPECTOR ==================== -->
+  <g id="Frame_3_Code_Inspector" transform="translate(2560, 130)">
+    <text x="0" y="-14" fill="#38BDF8" font-size="15" font-weight="600">03 / 6-MODULE AI CODE INSPECTOR</text>
+    <rect width="1180" height="660" rx="16" fill="#F8FAFC" filter="url(#cardShadow)"/>
+    <rect width="1180" height="58" rx="16" fill="#0F172A"/>
+    <rect y="42" width="1180" height="16" fill="#0F172A"/>
+    <circle cx="34" cy="29" r="10" fill="#4F46E5"/>
+    <text x="54" y="34" fill="#FFFFFF" font-size="15" font-weight="700">CloudEagle Integration Studio</text>
+    <rect x="890" y="16" width="260" height="26" rx="13" fill="#1E293B"/>
+    <text x="908" y="33" fill="#A5B4FC" font-size="12" font-weight="600">Model: Gemini 4 Argon + Carbon</text>
+
+    <rect x="0" y="58" width="240" height="602" fill="#F1F5F9"/>
+    <text x="34" y="115" fill="#059669" font-size="13" font-weight="600">1. API Doc Intake (Done)</text>
+    <text x="34" y="165" fill="#059669" font-size="13" font-weight="600">2. Auth &amp; Vault (Done)</text>
+    <rect x="18" y="184" width="204" height="44" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+    <text x="34" y="211" fill="#3730A3" font-size="13" font-weight="700">3. 6-Module AI Codegen</text>
+    <text x="34" y="254" fill="#64748B" font-size="13">4. Safeguards &amp; Sandbox</text>
+    <text x="34" y="298" fill="#64748B" font-size="13">5. Promote to Production</text>
+
+    <text x="280" y="106" fill="#0F172A" font-size="22" font-weight="700">Synthesized Integration Package (6 Modules)</text>
+    <text x="280" y="132" fill="#475569" font-size="14">Modular, auditable Python code mapped directly to CloudEagle's canonical schema.</text>
+
+    <!-- 6 Module Tabs -->
+    <rect x="280" y="156" width="136" height="36" rx="8" fill="#4F46E5"/>
+    <text x="298" y="179" fill="#FFFFFF" font-size="12" font-weight="700">1. API Client</text>
+    <rect x="424" y="156" width="136" height="36" rx="8" fill="#E2E8F0"/>
+    <text x="442" y="179" fill="#334155" font-size="12" font-weight="600">2. Auth Setup</text>
+    <rect x="568" y="156" width="148" height="36" rx="8" fill="#E2E8F0"/>
+    <text x="582" y="179" fill="#334155" font-size="12" font-weight="600">3. Users &amp; Usage</text>
+    <rect x="724" y="156" width="140" height="36" rx="8" fill="#E2E8F0"/>
+    <text x="738" y="179" fill="#334155" font-size="12" font-weight="600">4. Error Handling</text>
+    <rect x="872" y="156" width="128" height="36" rx="8" fill="#E2E8F0"/>
+    <text x="890" y="179" fill="#334155" font-size="12" font-weight="600">5. Pagination</text>
+    <rect x="1008" y="156" width="128" height="36" rx="8" fill="#E2E8F0"/>
+    <text x="1032" y="179" fill="#334155" font-size="12" font-weight="600">6. Logging</text>
+
+    <!-- Code Editor Box -->
+    <rect x="280" y="206" width="856" height="350" rx="12" fill="#0F172A"/>
+    <text x="304" y="236" fill="#38BDF8" font-size="12" font-family="Consolas, monospace"># api_client.py — Synthesized for Calendly v2</text>
+    <text x="304" y="264" fill="#E2E8F0" font-size="13" font-family="Consolas, monospace">class CalendlyClient:</text>
+    <text x="304" y="288" fill="#CBD5E1" font-size="13" font-family="Consolas, monospace">    BASE_URL = "https://api.calendly.com"</text>
+    <text x="304" y="312" fill="#CBD5E1" font-size="13" font-family="Consolas, monospace">    def __init__(self, auth_provider, retry_policy, logger):</text>
+    <text x="304" y="336" fill="#CBD5E1" font-size="13" font-family="Consolas, monospace">        self.timeout = 10.0  # bounded SLA timeout</text>
+    <text x="304" y="360" fill="#CBD5E1" font-size="13" font-family="Consolas, monospace">        self.allowed_methods = {"GET", "HEAD"}</text>
+    <text x="304" y="384" fill="#CBD5E1" font-size="13" font-family="Consolas, monospace">    def request(self, method: str, path: str, params=None):</text>
+    <text x="304" y="408" fill="#94A3B8" font-size="13" font-family="Consolas, monospace">        assert method in self.allowed_methods</text>
+    <text x="304" y="432" fill="#94A3B8" font-size="13" font-family="Consolas, monospace">        return self.retry_policy.execute(...)</text>
+
+    <rect x="280" y="576" width="280" height="42" rx="8" fill="url(#accentGrad)"/>
+    <text x="306" y="602" fill="#FFFFFF" font-size="13" font-weight="700">Run Safeguards &amp; Sandbox Test -&gt;</text>
+  </g>
+
+  <!-- ==================== FRAME 4: SAFEGUARDS & SANDBOX ==================== -->
+  <g id="Frame_4_Safeguards_Sandbox" transform="translate(60, 845)">
+    <text x="0" y="-14" fill="#38BDF8" font-size="15" font-weight="600">04 / SAFEGUARDS &amp; ISOLATED SANDBOX DRY-RUN</text>
+    <rect width="1180" height="660" rx="16" fill="#F8FAFC" filter="url(#cardShadow)"/>
+    <rect width="1180" height="58" rx="16" fill="#0F172A"/>
+    <rect y="42" width="1180" height="16" fill="#0F172A"/>
+    <circle cx="34" cy="29" r="10" fill="#4F46E5"/>
+    <text x="54" y="34" fill="#FFFFFF" font-size="15" font-weight="700">CloudEagle Integration Studio</text>
+    <rect x="910" y="16" width="240" height="26" rx="13" fill="#78350F"/>
+    <text x="932" y="33" fill="#FDE68A" font-size="12" font-weight="700">SANDBOX MODE ACTIVE</text>
+
+    <rect x="0" y="58" width="240" height="602" fill="#F1F5F9"/>
+    <text x="34" y="115" fill="#059669" font-size="13" font-weight="600">1. API Doc Intake (Done)</text>
+    <text x="34" y="165" fill="#059669" font-size="13" font-weight="600">2. Auth &amp; Vault (Done)</text>
+    <text x="34" y="211" fill="#059669" font-size="13" font-weight="600">3. 6-Module Code (Done)</text>
+    <rect x="18" y="232" width="204" height="44" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+    <text x="34" y="259" fill="#92400E" font-size="13" font-weight="700">4. Safeguards &amp; Sandbox</text>
+    <text x="34" y="302" fill="#64748B" font-size="13">5. Promote to Production</text>
+
+    <text x="280" y="106" fill="#0F172A" font-size="22" font-weight="700">Pre-Production Verification Gate</text>
+    <text x="280" y="132" fill="#475569" font-size="14">Customers never run raw unverified code in Prod. Static AST checks + Sandbox execution must pass first.</text>
+
+    <!-- AST Gate Panel -->
+    <rect x="280" y="158" width="380" height="230" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+    <text x="304" y="190" fill="#065F46" font-size="15" font-weight="700">AST Security Gate: PASSED (Risk 8/100)</text>
+    <text x="304" y="224" fill="#334155" font-size="13">[PASS] No eval(), exec(), subprocess, os.system</text>
+    <text x="304" y="252" fill="#334155" font-size="13">[PASS] Host allowlist: api.calendly.com only</text>
+    <text x="304" y="280" fill="#334155" font-size="13">[PASS] Bounded pagination (max_pages &lt;= 10)</text>
+    <text x="304" y="308" fill="#334155" font-size="13">[PASS] Redacted auth headers in JSON logs</text>
+    <text x="304" y="336" fill="#334155" font-size="13">[PASS] Read-only HTTP verbs enforced</text>
+
+    <!-- Sandbox Telemetry Panel -->
+    <rect x="680" y="158" width="456" height="230" rx="12" fill="#0F172A"/>
+    <text x="704" y="190" fill="#FDE68A" font-size="15" font-weight="700">Sandbox Dry-Run Telemetry</text>
+    <text x="704" y="224" fill="#34D399" font-size="12" font-family="Consolas, monospace">INFO  [auth] Vault token resolved (masked: ****9f2a)</text>
+    <text x="704" y="250" fill="#38BDF8" font-size="12" font-family="Consolas, monospace">INFO  [page 1] GET /organization_memberships -&gt; 200</text>
+    <text x="704" y="276" fill="#FBBF24" font-size="12" font-family="Consolas, monospace">WARN  [retry] 429 Rate Limit hit; backing off 0.5s</text>
+    <text x="704" y="302" fill="#38BDF8" font-size="12" font-family="Consolas, monospace">INFO  [page 2] Cursor next_page_token -&gt; 200 OK</text>
+    <text x="704" y="328" fill="#34D399" font-size="12" font-family="Consolas, monospace">DONE  18 users normalized | 2 pages | 1 retry</text>
+
+    <!-- Normalized Preview Table -->
+    <rect x="280" y="408" width="856" height="170" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="304" y="438" fill="#0F172A" font-size="14" font-weight="700">Preview: Extracted Users &amp; Seat Usage (Sandbox Sample)</text>
+    <rect x="304" y="452" width="808" height="28" fill="#F1F5F9"/>
+    <text x="316" y="470" fill="#475569" font-size="12" font-weight="700">USER EMAIL</text>
+    <text x="560" y="470" fill="#475569" font-size="12" font-weight="700">ROLE</text>
+    <text x="690" y="470" fill="#475569" font-size="12" font-weight="700">LAST ACTIVE</text>
+    <text x="860" y="470" fill="#475569" font-size="12" font-weight="700">MONTHLY EVENTS</text>
+    <text x="1000" y="470" fill="#475569" font-size="12" font-weight="700">STATUS</text>
+    <text x="316" y="504" fill="#0F172A" font-size="12">ava.chen@acme.io</text>
+    <text x="560" y="504" fill="#334155" font-size="12">Admin</text>
+    <text x="690" y="504" fill="#334155" font-size="12">2026-12-15</text>
+    <text x="890" y="504" fill="#0F172A" font-size="12" font-weight="700">42</text>
+    <text x="1000" y="504" fill="#059669" font-size="12" font-weight="700">Active</text>
+    <text x="316" y="534" fill="#0F172A" font-size="12">mark.diaz@acme.io</text>
+    <text x="560" y="534" fill="#334155" font-size="12">User</text>
+    <text x="690" y="534" fill="#334155" font-size="12">2026-08-03</text>
+    <text x="890" y="534" fill="#DC2626" font-size="12" font-weight="700">0</text>
+    <text x="1000" y="534" fill="#D97706" font-size="12" font-weight="700">Idle (Reclaim)</text>
+
+    <rect x="280" y="596" width="260" height="42" rx="8" fill="#059669"/>
+    <text x="310" y="622" fill="#FFFFFF" font-size="13" font-weight="700">Approve &amp; Promote to Prod -&gt;</text>
+  </g>
+
+  <!-- ==================== FRAME 5: PRODUCTION PROMOTION ==================== -->
+  <g id="Frame_5_Prod_Promotion" transform="translate(1310, 845)">
+    <text x="0" y="-14" fill="#38BDF8" font-size="15" font-weight="600">05 / PRODUCTION PROMOTION &amp; LIVE GOVERNANCE</text>
+    <rect width="1180" height="660" rx="16" fill="#F8FAFC" filter="url(#cardShadow)"/>
+    <rect width="1180" height="58" rx="16" fill="#0F172A"/>
+    <rect y="42" width="1180" height="16" fill="#0F172A"/>
+    <circle cx="34" cy="29" r="10" fill="#10B981"/>
+    <text x="54" y="34" fill="#FFFFFF" font-size="15" font-weight="700">CloudEagle Integration Studio</text>
+    <rect x="910" y="16" width="240" height="26" rx="13" fill="#065F46"/>
+    <text x="938" y="33" fill="#A7F3D0" font-size="12" font-weight="700">PRODUCTION ACTIVE</text>
+
+    <rect x="0" y="58" width="240" height="602" fill="#F1F5F9"/>
+    <text x="34" y="115" fill="#059669" font-size="13" font-weight="600">1. API Doc Intake (Done)</text>
+    <text x="34" y="165" fill="#059669" font-size="13" font-weight="600">2. Auth &amp; Vault (Done)</text>
+    <text x="34" y="211" fill="#059669" font-size="13" font-weight="600">3. 6-Module Code (Done)</text>
+    <text x="34" y="259" fill="#059669" font-size="13" font-weight="600">4. Sandbox Verified (Done)</text>
+    <rect x="18" y="280" width="204" height="44" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+    <text x="34" y="307" fill="#065F46" font-size="13" font-weight="700">5. Production Active</text>
+
+    <text x="280" y="106" fill="#0F172A" font-size="22" font-weight="700">Calendly Integration — Promoted to Production</text>
+    <text x="280" y="132" fill="#475569" font-size="14">Automated daily license &amp; usage sync active with circuit-breaker protection.</text>
+
+    <rect x="280" y="168" width="270" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="304" y="200" fill="#64748B" font-size="12" font-weight="700">SYNCED USERS</text>
+    <text x="304" y="246" fill="#0F172A" font-size="34" font-weight="800">248</text>
+    <text x="304" y="278" fill="#059669" font-size="13" font-weight="600">100% schema mapped</text>
+
+    <rect x="572" y="168" width="270" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="596" y="200" fill="#64748B" font-size="12" font-weight="700">IDLE LICENSES FLAGGED</text>
+    <text x="596" y="246" fill="#D97706" font-size="34" font-weight="800">39</text>
+    <text x="596" y="278" fill="#475569" font-size="13">Est. savings: $7,488 / yr</text>
+
+    <rect x="864" y="168" width="270" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="888" y="200" fill="#64748B" font-size="12" font-weight="700">GOVERNANCE STATUS</text>
+    <text x="888" y="246" fill="#059669" font-size="24" font-weight="800">Verified</text>
+    <text x="888" y="278" fill="#475569" font-size="13">Read-only | Daily 02:00 UTC</text>
+
+    <rect x="280" y="338" width="854" height="236" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="304" y="372" fill="#0F172A" font-size="16" font-weight="700">Production Promotion Audit Trail &amp; Controls</text>
+    <text x="304" y="408" fill="#334155" font-size="13">- AST Static Policy Gate passed (0 critical violations)</text>
+    <text x="304" y="438" fill="#334155" font-size="13">- Sandbox Dry-Run verified (pagination + 429 rate-limit recovery tested)</text>
+    <text x="304" y="468" fill="#334155" font-size="13">- Human-in-the-loop sign-off recorded (IT Security &amp; SaaS Ops)</text>
+    <text x="304" y="498" fill="#334155" font-size="13">- Auto-pause circuit breaker armed if error rate &gt; 5% or latency &gt; 10s</text>
+    <rect x="304" y="518" width="240" height="36" rx="8" fill="#EEF2FF" stroke="#4F46E5"/>
+    <text x="326" y="541" fill="#3730A3" font-size="12" font-weight="700">Publish to Community Catalog</text>
+  </g>
+</svg>
